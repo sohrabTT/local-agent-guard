@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+src/local_agent_guard/__init__.py
+src/local_agent_guard/audit.py
+src/local_agent_guard/detection.py
+src/local_agent_guard/guard.py
+src/local_agent_guard/policy.py
+src/local_agent_guard.egg-info/PKG-INFO
+src/local_agent_guard.egg-info/SOURCES.txt
+src/local_agent_guard.egg-info/dependency_links.txt
+src/local_agent_guard.egg-info/requires.txt
+src/local_agent_guard.egg-info/top_level.txt
+tests/test_guard.py

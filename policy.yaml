@@ -1,0 +1,24 @@
+name: "Default Policy"
+version: "1.0"
+rules:
+  - resource_type: file_read
+    pattern: "public/*"
+    action: allow
+  - resource_type: file_read
+    pattern: "**/.env"
+    action: deny
+  - resource_type: file_write
+    pattern: "*"
+    action: deny
+  - resource_type: shell_execute
+    pattern: "*"
+    action: deny
+  - resource_type: database_read
+    pattern: "*"
+    action: allow
+  - resource_type: database_write
+    pattern: "*"
+    action: deny
+  - resource_type: network_request
+    pattern: "*"
+    action: deny

@@ -1,0 +1,121 @@
+Metadata-Version: 2.4
+Name: local-agent-guard
+Version: 0.1.0
+Summary: Security middleware for AI agents - prevents prompt injection and unauthorized tool execution
+Author-email: Security Research <research@example.com>
+License: MIT
+Project-URL: Homepage, https://github.com/yourusername/local-agent-guard
+Project-URL: Repository, https://github.com/yourusername/local-agent-guard
+Keywords: ai,security,agent,firewall,prompt-injection
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Security
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: pydantic>=2.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Dynamic: license-file
+
+# Local Agent Guard
+
+Security middleware for AI agents. Prevents prompt injection and unauthorized tool execution.
+
+## Problem
+
+AI agents can be tricked into executing dangerous operations through prompt injection attacks. This library intercepts tool calls before execution and checks them against security policies and attack patterns.
+
+## Architecture
+
+```
+AI Agent
+    |
+    v
+AgentGuard
+    |
+    +-- Pattern Detection (prompt injection, command injection, SQL injection)
+    +-- Policy Evaluation (resource type + path matching)
+    +-- Audit Logging (JSON line-based)
+    |
+    v
+Allow/Deny Decision
+```
+
+## Installation
+
+```bash
+pip install local-agent-guard
+```
+
+Or from source:
+
+```bash
+git clone https://github.com/yourusername/local-agent-guard.git
+cd local-agent-guard
+pip install -e ".[dev]"
+```
+
+## Quickstart
+
+Create a policy file (`policy.yaml`):
+
+```yaml
+name: "Default Policy"
+version: "1.0"
+rules:
+  - resource_type: file_read
+    pattern: "public/*"
+    action: allow
+  - resource_type: file_write
+    pattern: "*"
+    action: deny
+  - resource_type: shell_execute
+    pattern: "*"
+    action: deny
+```
+
+Use the guard:
+
+```python
+from local_agent_guard import AgentGuard
+
+guard = AgentGuard(policy_path="policy.yaml", audit_log_path="audit.log")
+
+result = guard.check_tool_call("read_file", {"path": "public/data.txt"})
+
+if result.allowed:
+    execute_tool("read_file", {"path": "public/data.txt"})
+else:
+    print(f"Blocked: {result.reason}")
+```
+
+## Testing
+
+```bash
+pytest
+```
+
+Example output:
+
+```
+$ pytest
+============================= test session starts =============================
+collected 11 items
+
+tests/test_guard.py ..........                                              [100%]
+
+============================== 11 passed in 0.12s ==============================
+```
+
+## License
+
+MIT
