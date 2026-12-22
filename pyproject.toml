@@ -36,8 +36,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/local-agent-guard"
-Repository = "https://github.com/yourusername/local-agent-guard"
+Homepage = "https://github.com/sohrabTT/local-agent-guard"
+Repository = "https://github.com/sohrabTT/local-agent-guard"
 
 [tool.setuptools.packages.find]
 where = ["src"]
